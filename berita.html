@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-compatible" content="IE-edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berita</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+    crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- Nav -->
+    <nav>
+        <a class="logolink" href="index.html">
+            <img src="images/logosisfo.png" alt="">
+        </a>
+        <div class="navigation">
+            <ul>
+                <i id="menu-close" class="fas fa-times"></i>
+                <li><a class="active" href="index.html">Home</a></li>
+                <li><a href="profil.html">Profil</a></li>   
+                <li><a href="akademik.html">Akademik</a></li>
+                <li><a href="fasilitas.html">Fasilitas</a></li>
+                <li><a href="penerimaan.html">Penerimaan Mahasiswa Baru</a></li>
+            </ul>
+            <img id="menu-btn" src="images/burgerbutton.png" alt="">
+        </div>
+    </nav>
+
+    <!-- Halaman Berita -->
+    <section id="berita-page">
+
+        <div class="berita-container">
+
+            <div class="berita-img">
+                <img src="images/juara.jpg" alt="Gambar Berita">
+            </div>
+
+            <div class="berita-info">
+                <h1>Sisfo Juara Umum di International Coding Comp.</h1>
+                <p class="penulis"><i class="fas fa-user"></i> Ditulis oleh <b>Abdul</b></p>
+                <p class="tanggal"><i class="fas fa-calendar"></i> 21 Agustus 2025</p>
+            </div>
+
+            <div class="berita-isi">
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vel semper justo.
+                    Proin eget eros sed justo convallis posuere. Donec vitae pellentesque nisi.
+                </p>
+                <p>
+                    Praesent efficitur turpis sed tortor hendrerit fermentum. Pellentesque vitae gravida ante.
+                    Fusce ultrices nulla ac tortor hendrerit, a vehicula velit facilisis.
+                </p>
+                <p>
+                    Vivamus consequat lorem ut leo porttitor, eget feugiat neque viverra. Sed ac eros eget ligula
+                    cursus fermentum. Cras a urna vel justo consequat gravida.
+                </p>
+            </div>
+
+            <div class="berita-komentar">
+                <h2>Tinggalkan Komentar</h2>
+
+                <input type="text" id="komen-nama" placeholder="Nama">
+                <textarea id="komen-teks" rows="4" placeholder="Tulis komentar Anda"></textarea>
+
+                <button id="kirim-komen" class="kirim-btn">Kirim Komentar</button>
+
+                <div class="daftar-komentar">
+                    <h3>Komentar Pembaca</h3>
+                    <ul id="list-komentar"></ul>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Script jQuery -->
+    <script>
+        $('#menu-btn').click(function(){
+            $('nav .navigation ul').addClass('active')
+        })
+        $('#menu-close').click(function(){
+            $('nav .navigation ul').removeClass('active')
+        })
+
+        // Fungsi Komentar
+        $('#kirim-komen').click(function () {
+            let nama = $('#komen-nama').val();
+            let teks = $('#komen-teks').val();
+
+            if (nama === "" || teks === "") {
+                alert("Nama dan komentar tidak boleh kosong!");
+                return;
+            }
+
+            let komentarHTML = `
+                <li>
+                    <b>${nama}</b><br>
+                    <span>${teks}</span>
+                </li>
+            `;
+
+            $('#list-komentar').append(komentarHTML);
+
+            // Reset input
+            $('#komen-nama').val("");
+            $('#komen-teks').val("");
+        });
+    </script>
+
+</body>
+</html>
